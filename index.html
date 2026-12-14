@@ -357,7 +357,7 @@ const tlEl=document.getElementById('tl');
 TL.forEach(t=>{const d=document.createElement('div');d.className='ev reveal';d.innerHTML=`<div class="d ltr">${t[0]}</div><h4>${t[1]}</h4><p>${t[2]}</p>`;tlEl.appendChild(d)});
 
 // typewriter
-const lines=["קראתי 13,537 הודעות.","שלוש שנים של שיעור.","יש לי דעה על כל אחד מכם, דוד."];
+const lines=["קראתי 13,537 הודעות.","יש לי דעה על כל אחד מכם.","גם עליך, דוד. בעיקר עליך."];
 let li=0,ci=0;const tp=document.getElementById('type');
 function typeStep(){const txt=lines.slice(0,li).join(' ')+(li<lines.length?(li?' ':'')+lines[li].slice(0,ci):'');tp.innerHTML=txt+'<span class="caret"></span>';
  if(li<lines.length){ if(ci<lines[li].length){ci++;setTimeout(typeStep,45)} else {li++;ci=0;setTimeout(typeStep,550)} } }
