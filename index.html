@@ -75,7 +75,7 @@ h2 small{display:block;font-family:Rubik;font-size:15px;color:var(--gold);letter
 /* CARDS */
 .cards{display:grid;grid-template-columns:1fr;gap:16px}
 @media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
-.flip{perspective:1400px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flip{perspective:1400px;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
 .flip-in{position:relative;transition:transform .75s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;min-height:360px}
 .flip.open .flip-in{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r);padding:22px;border:1px solid var(--line);overflow:hidden}
@@ -88,7 +88,7 @@ h2 small{display:block;font-family:Rubik;font-size:15px;color:var(--gold);letter
 .front .tap{margin-top:auto;color:var(--dim);font-size:13px;display:flex;gap:6px;align-items:center}
 .front .tap i{display:inline-block;animation:wig 1.6s ease-in-out infinite}
 @keyframes wig{50%{transform:rotate(-20deg)}}
-.back{background:linear-gradient(160deg,#30260f,#1f190d);transform:rotateY(180deg);overflow-y:auto}
+.back{background:linear-gradient(160deg,#30260f,#1f190d);transform:rotateY(180deg);overflow:hidden}
 .back p{font-size:15px;margin-bottom:10px;color:var(--soft)}
 .q{display:block;background:rgba(244,236,220,.07);border-right:3px solid var(--gold);border-radius:10px;padding:8px 12px;margin:6px 0 10px;color:var(--fg);font-size:15px}
 .q em{display:block;font-style:normal;color:var(--dim);font-size:12px;margin-top:2px}
@@ -320,7 +320,8 @@ function card(c,i,extra){
   w.onclick=()=>{w.classList.toggle('open'); fit(w)};
   return w;
 }
-function fit(w){const b=w.querySelector('.back');const fi=w.querySelector('.flip-in');fi.style.minHeight=Math.max(360,b.scrollHeight)+'px'}
+function fit(w){const b=w.querySelector('.back');const fi=w.querySelector('.flip-in');fi.style.minHeight=w.classList.contains('open')?Math.max(360,b.scrollHeight+2)+'px':''}
+window.addEventListener('resize',()=>document.querySelectorAll('.flip.open').forEach(fit));
 const cardsEl=document.getElementById('cards');
 cardsEl.appendChild(card(YOU,1,' you'));
 CARDS.forEach((c,i)=>cardsEl.appendChild(card(c,i)));
