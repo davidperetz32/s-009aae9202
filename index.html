@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>שוקי קרא את שיעור לפנים</title>
+<meta name="theme-color" content="#16130e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#16130e; --bg2:#1f1a12; --card:#262016; --card2:#2f2719;
+  --fg:#f4ecdc; --soft:#c9bda6; --dim:#968a73;
+  --gold:#f2c230; --gold2:#ffdf6e; --olive:#7f9a3c; --brown:#8a5a2b; --red:#e8644f;
+  --line:rgba(244,236,220,.12);
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:Rubik,system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.num{font-variant-numeric:tabular-nums}
+.bgfx{position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(900px 600px at 100% -10%, rgba(242,194,48,.10), transparent 60%),
+  radial-gradient(800px 700px at -20% 40%, rgba(127,154,60,.10), transparent 65%),
+  radial-gradient(700px 500px at 50% 120%, rgba(138,90,43,.18), transparent 60%), var(--bg)}
+#progress{position:fixed;top:0;right:0;height:4px;width:0;background:linear-gradient(90deg,var(--olive),var(--gold));z-index:50;border-radius:0 0 0 4px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+section{padding:72px 0 24px}
+h2{font-family:"Secular One",Rubik,sans-serif;font-size:clamp(30px,7vw,44px);line-height:1.1;margin-bottom:10px}
+h2 small{display:block;font-family:Rubik;font-size:15px;color:var(--gold);letter-spacing:.06em;font-weight:500;margin-bottom:8px}
+.lead{color:var(--soft);margin-bottom:26px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 18px 60px;position:relative}
+.shuki{width:150px;height:150px;animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+.shuki .lid{transform-origin:center;animation:blink 5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.badge{display:inline-flex;gap:8px;align-items:center;background:rgba(242,194,48,.12);border:1px solid rgba(242,194,48,.35);color:var(--gold2);padding:6px 14px;border-radius:999px;font-size:14px;margin:18px 0 14px}
+.hero h1{font-family:"Secular One",Rubik,sans-serif;font-size:clamp(38px,10vw,72px);line-height:1.02}
+.hero h1 .grp{background:linear-gradient(90deg,var(--gold2),var(--gold),var(--olive));-webkit-background-clip:text;background-clip:text;color:transparent}
+.type{min-height:3.2em;color:var(--soft);font-size:clamp(17px,4.4vw,21px);margin-top:16px;max-width:560px}
+.caret{display:inline-block;width:2px;height:1em;background:var(--gold);vertical-align:-2px;animation:car 1s steps(1) infinite}
+@keyframes car{50%{opacity:0}}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:30px;width:100%;max-width:560px}
+.kpi{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:14px 8px}
+.kpi b{display:block;font-size:clamp(24px,6.5vw,34px);font-weight:900;color:var(--gold2);line-height:1.1}
+.kpi span{font-size:13px;color:var(--dim)}
+.scroll-hint{position:absolute;bottom:22px;color:var(--dim);font-size:13px;animation:hint 2s ease-in-out infinite}
+@keyframes hint{50%{transform:translateY(6px);opacity:.5}}
+
+/* NOTE from Shuki */
+.note{position:relative;background:#f4e7b8;color:#2b2210;border-radius:4px 18px 18px 18px;padding:14px 16px 14px 16px;margin:22px 0;font-size:16px;transform:rotate(-1deg);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.note::before{content:"📝 שוקי:";font-weight:700;display:block;font-size:13px;color:#7a5a12;margin-bottom:2px}
+
+/* BARS */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{background:var(--card);border:1px solid var(--line);color:var(--soft);padding:8px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;transition:all .2s}
+.tab:active{transform:scale(.95)}
+.tab.on{background:var(--gold);color:#241b05;border-color:var(--gold);font-weight:700}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar{display:grid;grid-template-columns:88px 1fr 54px;align-items:center;gap:10px;font-size:15px}
+.bar .nm{color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .tr{height:26px;background:rgba(244,236,220,.06);border-radius:8px;overflow:hidden}
+.bar .fl{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--olive),var(--gold));transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.bar.top .fl{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.bar .vl{font-weight:700;text-align:left}
+.metric-cap{color:var(--dim);font-size:14px;margin-top:12px;min-height:1.4em}
+
+/* CARDS */
+.cards{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+.flip{perspective:1400px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flip-in{position:relative;transition:transform .75s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;min-height:360px}
+.flip.open .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r);padding:22px;border:1px solid var(--line);overflow:hidden}
+.front{background:linear-gradient(160deg,var(--card2),var(--card));display:flex;flex-direction:column}
+.front .av{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-family:"Secular One";font-size:30px;color:#241b05;margin-bottom:14px}
+.front .who{font-size:24px;font-weight:900}
+.front .title{color:var(--gold2);font-size:17px;margin:2px 0 14px}
+.front .big{font-size:44px;font-weight:900;line-height:1}
+.front .bigl{color:var(--dim);font-size:14px}
+.front .tap{margin-top:auto;color:var(--dim);font-size:13px;display:flex;gap:6px;align-items:center}
+.front .tap i{display:inline-block;animation:wig 1.6s ease-in-out infinite}
+@keyframes wig{50%{transform:rotate(-20deg)}}
+.back{background:linear-gradient(160deg,#30260f,#1f190d);transform:rotateY(180deg);overflow-y:auto}
+.back p{font-size:15px;margin-bottom:10px;color:var(--soft)}
+.q{display:block;background:rgba(244,236,220,.07);border-right:3px solid var(--gold);border-radius:10px;padding:8px 12px;margin:6px 0 10px;color:var(--fg);font-size:15px}
+.q em{display:block;font-style:normal;color:var(--dim);font-size:12px;margin-top:2px}
+.roast{color:var(--gold2);font-weight:700}
+.kind{color:#bfe08a;font-size:15px}
+.you{grid-column:1/-1}
+.you .flip-in{min-height:420px}
+
+/* RANKS */
+.ranks{display:flex;flex-direction:column;gap:14px}
+.rank{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.rank h3{font-size:19px;margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.rank h3 .em{font-size:26px}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:10px;height:150px}
+.pd{flex:1;max-width:120px;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.pd .p{border-radius:12px 12px 4px 4px;height:0;transition:height 1s cubic-bezier(.2,.9,.25,1.15);display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-weight:900;color:#241b05;font-size:18px}
+.pd:nth-child(1) .p{background:#c9bda6}.pd:nth-child(2) .p{background:var(--gold)}.pd:nth-child(3) .p{background:var(--brown);color:var(--fg)}
+.pd .n{font-size:14px;margin-bottom:6px;color:var(--soft)}
+.pd .v{font-size:12px;color:var(--dim)}
+.rank .cm{color:var(--soft);font-size:15px;margin-top:12px}
+
+/* CHAT CONTRADICTIONS */
+.vs{display:flex;flex-direction:column;gap:22px}
+.case{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:16px 14px}
+.case h3{font-size:17px;color:var(--gold2);margin-bottom:10px}
+.bub{max-width:86%;padding:9px 12px 6px;border-radius:14px;margin:6px 0;font-size:15px;opacity:0;transform:scale(.9) translateY(8px);transition:all .45s cubic-bezier(.2,.9,.3,1.3)}
+.case.in .bub{opacity:1;transform:none}
+.case.in .bub:nth-child(3){transition-delay:.25s}.case.in .bub:nth-child(4){transition-delay:.55s}.case.in .bub:nth-child(5){transition-delay:.85s}
+.bub.a{background:#2c3b1c;margin-left:auto;border-top-right-radius:4px}
+.bub.b{background:#3b2e14;margin-right:auto;border-top-left-radius:4px}
+.bub small{display:block;font-size:11px;color:var(--dim);margin-top:2px}
+.bub b{display:block;font-size:12px;color:var(--gold);font-weight:500}
+.verdict{margin-top:10px;color:var(--soft);font-size:14px;opacity:0;transition:opacity .6s 1.1s}
+.case.in .verdict{opacity:1}
+
+/* JOKES */
+.jokes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.joke{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:14px;transition:transform .2s}
+.joke:active{transform:scale(.97)}
+.joke .w{font-family:"Secular One";font-size:24px;color:var(--gold2)}
+.joke .c{font-size:13px;color:var(--dim)}
+.joke p{font-size:14px;color:var(--soft);margin-top:6px}
+
+/* TIMELINE */
+.tl{position:relative;padding-right:22px}
+.tl::before{content:"";position:absolute;right:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),var(--olive),var(--brown))}
+.ev{position:relative;margin-bottom:22px}
+.ev::before{content:"";position:absolute;right:-21px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(242,194,48,.18)}
+.ev .d{font-size:13px;color:var(--gold)}
+.ev h4{font-size:18px}
+.ev p{color:var(--soft);font-size:15px}
+
+/* VERDICT + END */
+.final{background:linear-gradient(160deg,#3a2c0c,#1e180c);border:1px solid rgba(242,194,48,.35);border-radius:28px;padding:26px 22px;text-align:center}
+.final p{font-size:18px;margin-bottom:14px}
+.final .sign{font-family:"Secular One";color:var(--gold2);font-size:22px}
+.btn{display:inline-block;margin-top:14px;background:var(--gold);color:#241b05;border:0;border-radius:14px;padding:13px 22px;font:inherit;font-weight:700;cursor:pointer;transition:transform .1s}
+.btn:active{transform:scale(.95)}
+footer{color:var(--dim);font-size:12px;text-align:center;padding:40px 18px 60px}
+canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:60}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.bub{opacity:1;transform:none}.verdict{opacity:1}}
+</style>
+</head>
+<body>
+<div class="bgfx"></div>
+<div id="progress"></div>
+<canvas id="conf"></canvas>
+
+<!-- HERO -->
+<header class="hero">
+  <svg class="shuki" viewBox="0 0 160 160" aria-label="שוקי">
+    <circle cx="80" cy="84" r="62" fill="#f2c230"/>
+    <path d="M30 62 Q80 10 130 62 Q132 48 120 40 Q80 18 40 40 Q28 48 30 62Z" fill="#5a3a1a"/>
+    <ellipse cx="80" cy="36" rx="22" ry="7" fill="#3d2810"/>
+    <g class="lid"><rect x="44" y="70" width="28" height="20" rx="9" fill="#241b05"/><rect x="88" y="70" width="28" height="20" rx="9" fill="#241b05"/></g>
+    <rect x="70" y="76" width="20" height="4" rx="2" fill="#241b05"/>
+    <circle cx="52" cy="76" r="3" fill="#fff" opacity=".6"/><circle cx="96" cy="76" r="3" fill="#fff" opacity=".6"/>
+    <path d="M56 108 Q68 100 80 106 Q92 100 104 108 Q96 116 80 112 Q64 116 56 108Z" fill="#3d2810"/>
+    <path d="M70 122 Q80 128 90 122" stroke="#241b05" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </svg>
+  <div class="badge">🔰🔰 דוח רשמי של שוקי</div>
+  <h1>שוקי קרא את<br><span class="grp">שיעור לפנים</span></h1>
+  <div class="type" id="type"></div>
+  <div class="kpis">
+    <div class="kpi"><b class="num" data-count="13537">0</b><span>הודעות</span></div>
+    <div class="kpi"><b class="num" data-count="1211">0</b><span>ימים</span></div>
+    <div class="kpi"><b class="num" data-count="21">0</b><span>חברים</span></div>
+  </div>
+  <div class="scroll-hint">גללו למטה ↓</div>
+</header>
+
+<main class="wrap">
+
+<!-- OPENING -->
+<section class="reveal">
+  <h2><small>פתיחה</small>איזו קבוצה זאת באמת</h2>
+  <p class="lead">על הנייר זו קבוצה של שיעור. בפועל זה לוח מודעות של אדם אחד: מי בישיבה, למישהו יש בצל, ומי לקח לי את המלח.</p>
+  <p>טיירי כתב <b class="gold num">26.5%</b> מכל ההודעות, יותר מדוד ונחמן ביחד. 49 פעמים הוא שאל "מי בישיבה", ו-26 פעמים "למישהו יש". הקבוצה הזאת נפתחה בשביל שיעור, ונשארה בשביל השליחויות שלו.</p>
+  <div class="note">קראתי הכל, מ-21 באוגוסט 2023 ועד אתמול. יש פה טיירי שקוראים לו צוריאל, צוריאל שקוראים לו ערבה, ונועם שקוראים לו טיירי האח. לקח לי חצי קבוצה להבין מי זה מי. הדבר שהכי הצחיק אותי: סקר של נחמן מ-4.1.2024, עם האפשרות "איפה אחי אין לנו כח לטיירי". שתי הצבעות. שוקי היה מצביע שלישי.</div>
+</section>
+
+<!-- NUMBERS -->
+<section class="reveal" id="numbers">
+  <h2><small>המספרים</small>מי באמת מדבר פה</h2>
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-m="msgs">הודעות</button>
+    <button class="tab" data-m="night">1-5 בלילה</button>
+    <button class="tab" data-m="laugh">😂 וחחח</button>
+    <button class="tab" data-m="start">פותח שיחה</button>
+    <button class="tab" data-m="voice">הקלטות</button>
+  </div>
+  <div class="bars" id="bars"></div>
+  <div class="metric-cap" id="cap"></div>
+</section>
+
+<!-- CARDS -->
+<section id="cast">
+  <h2 class="reveal"><small>הכרטיסים</small>הצוות</h2>
+  <p class="lead reveal">לחצו על כרטיס כדי לראות מה שוקי באמת חושב.</p>
+  <div class="cards" id="cards"></div>
+</section>
+
+<!-- RANKINGS -->
+<section>
+  <h2 class="reveal"><small>הדירוגים</small>טקס הפרסים</h2>
+  <div class="ranks" id="ranks"></div>
+</section>
+
+<!-- FUNNIEST -->
+<section>
+  <h2 class="reveal"><small>הקטעים הכי מצחיקים</small>הרגעים ששוקי צחק בקול</h2>
+  <div class="vs" id="fun"></div>
+</section>
+
+<!-- FIELD -->
+<section>
+  <h2 class="reveal"><small>מהשלוחה</small>חיים בפנימייה</h2>
+  <p class="lead reveal">לפני הצבא היו מקפיא משותף, מטען שנעלם וכיור שאף אחד לא שוטף.</p>
+  <div class="vs" id="field"></div>
+</section>
+
+<!-- CONTRADICTIONS -->
+<section>
+  <h2 class="reveal"><small>הסתירות</small>אמר מול עשה</h2>
+  <p class="lead reveal">ציטוטים אמיתיים. התאריכים לא משקרים.</p>
+  <div class="vs" id="vs"></div>
+</section>
+
+<!-- JOKES -->
+<section class="reveal">
+  <h2><small>הבדיחות החוזרות</small>המילון של הקבוצה</h2>
+  <div class="jokes" id="jokes"></div>
+  <div class="note">108 "קטלני", 88 "מקצוען", 23 "ליצן". שלוש שנים של שיעור, ואוצר מילים של שלוש מילים. בקבוצה הזאת גם מרק הוא קטלני, וכולם ליצנים חוץ ממי שכותב.</div>
+</section>
+
+<!-- TIMELINE -->
+<section class="reveal">
+  <h2><small>הרגעים</small>השבועות שבהם הכל השתנה</h2>
+  <div class="tl" id="tl"></div>
+</section>
+
+<!-- VERDICT -->
+<section class="reveal">
+  <h2><small>מה שוקי חושב</small>השורה התחתונה</h2>
+  <div class="final">
+    <p>שלוש שנים ו-13,537 הודעות. הקבוצה התחילה כשיעור ונגמרה כלוח מודעות של טיירי: 49 פעמים "מי בישיבה", 26 פעמים "למישהו יש", ומרק תימני אחד שעלה 100 שקל ושילמו עליו 2.</p>
+    <p>בספטמבר 2025 טיירי כתב "מתפרקים", וזה בדיוק מה שקרה. בינואר 2026 נכתבו פה 3 הודעות בחודש שלם. ואז, בדצמבר, בן פנחס פרסם סקר עם האפשרות "לי לא אכפת מלשמור על קשר", טיירי כתב "צודק כל הכבוד מצטער", ועשרה ימים אחר כך: "אנחנו בדרך".</p>
+    <p>נחמן מקליט, פטר נואם, אלעד אומר כע, נועם מוכר, אליה מזמין פטל עם שתי אופציות גיבוי, דוד סופר מי העביר כסף, וצוריאל נעלם. ועדיין, הקבוצה הזאת שרדה שלוש שנים, חתונות ומלחמה. רוב הקבוצות לא שורדות מעבר לחג הראשון.</p>
+    <p><b>ההמלצה של שוקי:</b> מישהו פה עדיין חייב לטיירי 98 שקל על מרק ממאי 2024. תשלמו לו. אולי אז הוא יפסיק לבקש בצל.</p>
+    <div class="sign">— שוקי</div>
+    <button class="btn" id="party">🎉 מסכים עם שוקי</button>
+  </div>
+</section>
+
+</main>
+<footer>הדוח נכתב לצחוק בין חברים, על סמך ההודעות בקבוצה. אין פה שום דבר שלא כתבתם בעצמכם.<br>שוקי לא לוקח 5 שקל.</footer>
+
+<script>
+const M={
+ // name, msgs, night(1-5), laugh, starters, voice
+ rows:[["טיירי", 3589, 166, 118, 360, 194], ["דוד", 1656, 45, 75, 70, 39], ["נחמן", 1640, 142, 104, 96, 426], ["פטר", 1404, 15, 33, 51, 59], ["אלעד", 879, 36, 25, 71, 31], ["נועם", 797, 64, 65, 63, 14], ["אליה", 782, 16, 57, 69, 175], ["שמעון", 766, 22, 81, 62, 87], ["אמיתי", 430, 10, 35, 15, 38], ["שליו", 406, 13, 18, 27, 28], ["צוריאל", 371, 12, 14, 33, 4], ["קוזלו", 242, 5, 4, 13, 29], ["טוביה", 238, 5, 6, 18, 31], ["שמואל", 115, 3, 2, 5, 5], ["בן פנחס", 48, 0, 0, 0, 23]],
+ keys:{msgs:1,night:2,laugh:3,start:4,voice:5},
+ caps:{
+  msgs:"13,537 הודעות. לטיירי לבד יש יותר מלדוד ולנחמן ביחד.",
+  night:"166 של טיירי, 142 של נחמן. השיעור הזה למד בעיקר בלילה.",
+  laugh:"טיירי צוחק הכי הרבה: 118. בעיקר מהבדיחות של עצמו.",
+  start:"360 פעמים טיירי העיר את הקבוצה אחרי 3 שעות של שקט. המקום השני, נחמן, עם 96.",
+  voice:"נחמן: 426 הקלטות. זה לא חבר בקבוצה, זה תחנת רדיו."
+ }
+};
+// values that the export doesn't split cleanly are shown only where counted
+
+function drawBars(m){
+  const k=M.keys[m]; const rows=[...M.rows].filter(r=>r[k]>0).sort((a,b)=>b[k]-a[k]);
+  const max=rows[0][k]; const el=document.getElementById('bars'); el.innerHTML='';
+  rows.forEach((r,i)=>{
+    const d=document.createElement('div'); d.className='bar'+(i===0?' top':'');
+    d.innerHTML=`<span class="nm">${r[0]}</span><span class="tr"><span class="fl"></span></span><span class="vl num">${r[k].toLocaleString('he-IL')}</span>`;
+    el.appendChild(d);
+    requestAnimationFrame(()=>setTimeout(()=>d.querySelector('.fl').style.width=(r[k]/max*100)+'%',40+i*55));
+  });
+  document.getElementById('cap').textContent=M.caps[m];
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');drawBars(b.dataset.m)});
+
+const COLORS=["#f2c230","#7f9a3c","#e8644f","#c9bda6","#d99a3a","#a7c45c","#f0a36b","#b8a27a","#e3cf6e","#8fb3a8","#d4b48a"];
+const CARDS=[
+ {n:"טיירי",t:"השליח הראשי של השיעור",big:"49",bl:"פעמים \"מי בישיבה?\"",back:"<p>26 פעמים \"למישהו יש\". 23 פעמים \"מרק\". 45 הודעות שמחק.</p><span class=\"q\">\"המרק עלה לי 100 שקל\"<em>12.5.2024, 00:15. יומיים אחרי שנטש עם המרק</em></span><span class=\"q\">\"בינתיים שילמו לי רק 2 על המרק\"<em>12.5.2024, 16:21</em></span><span class=\"q\">\"וולטרים כנסו פנימה אנחנו לא נשתוק עד שיעלו את השכר\"<em>14.4.2024, 08:45. ארבע דקות אחר כך: \"סתם שלחתי לא באמת אכפת לי\"</em></span><p class=\"roast\">הוא שואל מי בישיבה כדי שמישהו יביא לו בצל, מלח, קורנפלקס או שלט למזגן. הבטיח מרק תימני, נטש עם המרק, ושלח חשבון של 100 שקל על המרק שלקח איתו. הצטרף לשביתה של וולט ועזב אותה אחרי ארבע דקות. טיירי הוא לא חבר שיעור, הוא אפליקציית משלוחים שמבקשת שישלמו לה.</p><p class=\"kind\">כשהקבוצה מתה, הוא היחיד שהמשיך לשאול \"מי בישיבה\". גם כשאף אחד לא ענה.</p>"},
+ {n:"נחמן",t:"תחנת הרדיו",big:"426",bl:"הקלטות קוליות. מקום ראשון בפער",back:"<p>28 פעמים \"נודר\". 142 הודעות בין 1 ל-5 בלילה.</p><span class=\"q\">\"איזה מגזים אחי כל היום אתה מבקש דברים אחי חלאס\"<em>10.1.2024, לטיירי</em></span><span class=\"q\">\"אני בעד / אבל נגד / אבל בעד / וגם נגד / אבל טיפה בעד / וגם קצת נגד\"<em>29.6.2025, 22:35</em></span><span class=\"q\">\"לא ידוע ביבי אשם\"<em>29.6.2025, אחרי שאלעד ביקש שיחליט</em></span><p class=\"roast\">426 הקלטות. אם מישהו היה מתמלל אותן, נחמן היה מקום ראשון בקבוצה בלי תחרות. הוא היחיד שהעז להגיד לטיירי שהוא מבקש יותר מדי, ואז ביקש שמישהו ישמור לו אוכל. בהחלטות הוא בעד ונגד באותה דקה, ובסוף ביבי אשם.</p><p class=\"kind\">\"שמתי לב שרק אני מקליט בקבוצה\" (16.10.2023). מודעות עצמית זו התחלה. שנה אחר כך הוא עדיין מקליט.</p>"},
+ {n:"פטר",t:"הנואם",big:"195",bl:"פעמים \"אחי\". מקום ראשון בפער",back:"<span class=\"q\">\"רק היום פחית אצל טיירי 20 שקל ללקוח רגיל 15 שקל לחברים מהשיעור\"<em>18.2.2024</em></span><span class=\"q\">\"אל תריבו אני אשלם גם על הכנפיים וגם על הכבד\"<em>30.12.2024</em></span><span class=\"q\">\"רק אני נראה כמו איזה שלוימלה דה שויחט\"<em>29.3.2025</em></span><p class=\"roast\">195 \"אחי\" ב-1,404 הודעות. כותב ברכות יום הולדת באורך של נאום, מגיע על קורקינט, ומשאיר אוגרים בחדר נעול. ב-9.6.2024 דוד כתב לו \"אני לא זוכר איך אתה נראה כבר\". אחרי 1,404 הודעות, גם שוקי לא בטוח.</p><p class=\"kind\">בכל ריב על כסף בקבוצה, הוא זה שאומר \"אני אשלם\". תשמרו עליו.</p>"},
+ {n:"אלעד",t:"המילה האחת",big:"24",bl:"פעמים \"כע\". כולן שלו",back:"<span class=\"q\">\"תגידו מישהו יודע איפה המצעים שלי\"<em>11.10.2024</em></span><span class=\"q\">\"אתה יכול לחפש אותם בבטן של חתולה\"<em>29.12.2024, על האוגרים של פטר. ואז: \"אז הם נחנקו\"</em></span><span class=\"q\">\"דבר ראשון סתום / דבר שני אני לא בקבוצה\"<em>5.2.2025</em></span><p class=\"roast\">24 פעמים \"כע\". זה לא כן וזה לא לא, זה צליל. מאבד מצעים, מצא זמן להציע לפטר לחפש את האוגרים בבטן של חתולה, ולפי טיירי \"זרק את הישיבה ואת החברים שלו ואת הערב סיום בשביל כדורגל\". אלעד הוא ההוכחה שאפשר להיות מצחיק בלי להשתמש בתנועות.</p><p class=\"kind\">\"לא אתה ולא נחמן תצליחו להעיר אותי רק צוריאל\" (30.7.2024). יש לו מישהו. זה מרגש.</p>"},
+ {n:"נועם",t:"הבורסה (טיירי האח)",big:"6₪",bl:"מחיר פחית לשיעור, אחרי הנחת געגועים",back:"<span class=\"q\">\"בגלל שהתגעגעתי המחיר של הפחיות יורד ל6 רק לשיעור!!\"<em>18.3.2024</em></span><span class=\"q\">\"עוד מילה אחת על בנדוד שלי זה עולה ל9\"<em>19.3.2024</em></span><span class=\"q\">\"רוצים שבת אצלי בבית?\"<em>10.9.2024. שעתיים אחר כך: \"יאללה בטלו\"</em></span><p class=\"roast\">מוכר פחיות לחברים וקובע מחירים לפי מצב רוח: 6 כשהוא מתגעגע, 9 כשמעליבים את בן הדוד. נעלב מתמונת פרופיל של קבוצה, הזמין את כולם לשבת אצלו וביטל בעצמו, ואחרי שעזב הודיע ש\"אין מאז שעזבתי אין גברים בשיעור\". נועם הוא בורסה עם רגשות.</p><p class=\"kind\">\"ומי שאני שומע שמציק לצוריאל כשאני לא באיזור נבוא עליו תזהרו\" (20.3.2025). שומר ראש, ובפעם הראשונה בלי לגבות כסף.</p>"},
+ {n:"אליה",t:"הדיג'יי עם הדרישות",big:"175",bl:"הקלטות. מקום שלישי",back:"<span class=\"q\">\"ולה אני ישמח לפטל ירוק / ואם אין אז אננס / ואם אין אז מנגו אפרסק\"<em>13.12.2024</em></span><span class=\"q\">\"מצפה שתחכו לי בכניסה עם בלוניפ\"<em>11.1.2025</em></span><span class=\"q\">\"אני לא נידלק אם אין לי צל\"<em>30.12.2024</em></span><p class=\"roast\">הגיע לקבוצה בספטמבר 2024 ותוך שלושה חודשים כבר הזמין פטל עם שתי אופציות גיבוי. דורש בלונים בכניסה וצל בטיול. טיירי ביקש ממנו \"תקליט הקלטות קצרות כפרה עליך אין לי זמן לשמוע את זה\". כשטיירי מבקש ממך לקצר, זה כבר מצב חירום.</p><p class=\"kind\">כשהקבוצה מתה, הוא זה שלא הרפה: \"מתי חוזרים לשלוחה\", \"יש לי בית מרוקן\". אם הקבוצה הזאת עוד נושמת, זה בגללו.</p>"},
+ {n:"שמעון",t:"חנות הכלבו",big:"21",bl:"פעמים \"מקצוען\". כמעט כמו טיירי",back:"<span class=\"q\">\"מדובר במקצועןן!\"<em>16.12.2024</em></span><span class=\"q\">\"מישהוא יודע איך עושים את ההודעות סקר האלה?\"<em>10.9.2024. אחרי שנה בקבוצה</em></span><span class=\"q\">\"התפנה עוד זוג.  מצב טוב. מידה 40.5 רחב. מעוניין?\"<em>27.1.2025</em></span><p class=\"roast\">מוכר נעליים, מציע עבודות, קורא לכל אחד \"נסיך\" ו\"אלוף\", ושולח 😂 בשורות שלמות. גילה איך עושים סקר אחרי שנה בקבוצה. שמעון הוא חנות כלבו: קצת עבודה, קצת נעליים, והרבה מחמאות שלא מחייבות אף אחד.</p><p class=\"kind\">\"שבת שלום אחים שליי אוהב אותכם❤️❤️❤️\". כל שבוע, בלי לפספס.</p>"},
+ {n:"אמיתי",t:"רואה החשבון",big:"8",bl:"מקומות ברכב. אף אחד לא מצא אותו",back:"<span class=\"q\">\"כמה אתה מוכן לשלם בשביל זה?\"<em>14.11.2024, על צלחת</em></span><span class=\"q\">\"ממש פתחת פה קזינו\"<em>26.11.2024</em></span><span class=\"q\">\"הוא יודע מתי לצאת לחול\"<em>8.10.2023, על דוד</em></span><p class=\"roast\">שואל \"כמה אתה מוכן לשלם\" על צלחת, סופר אנשים למנגל עם \"אני לא מחשיב את נועם\", ונעלם בבוקר הטיול כשהוא זה עם הרכב של שמונה מקומות. טיירי: \"אמיתי לא עונה לי מהבוקר\" (17.3.2025). אמיתי מנהל את החשבונות של כולם חוץ משלו.</p><p class=\"kind\">\"שבוע טוב ומבורך לכולם\" כמעט בכל מוצאי שבת. הוא היחיד פה עם נוהל.</p>"},
+ {n:"שליו",t:"הנקניק הרשמי",big:"31",bl:"פעמים \"נקניק\" בקבוצה. השם שלו על כולם",back:"<span class=\"q\">\"סיירת מטכל\"<em>19.3.2025. אלעד: \"לא לרמה שלך\" / \"ציפיתי ליותר\". דקה אחר כך: \"שייטת מטכל\"</em></span><span class=\"q\">\"אני תהיה לי תשובה בערב, אבל רוצה לבוא\"<em>28.11.2024</em></span><span class=\"q\">\"ורי אקספנסיב\"<em>24.5.2024, על 25 שקל לשבת</em></span><p class=\"roast\">הכינוי שלו נקניק, והוא עבד קשה כדי להצדיק אותו. תמיד \"תשובה בערב\", מתגייס לסיירת ועובר לשייטת בתוך דקה, וחושב ש-25 שקל לשבת זה \"ורי אקספנסיב\". דוד קרא לו \"אחד הסמרטוטים\", והוא ענה \"כל כלב ביגי יומו\". שוקי עדיין מחכה ליום.</p><p class=\"kind\">כשטיירי איבד את המלח ואת העשתונות, שליו היה זה שכתב \"יהיה מלח\". הרוגע של הקבוצה.</p>"},
+ {n:"צוריאל",t:"המייסד שנעלם (ערבה)",big:"12%",bl:"העמלה שלו על לעזור להוריד דברים",back:"<span class=\"q\">\"תביא אחוזים / 12%\"<em>18.2.2024, כשטיירי ביקש עזרה</em></span><span class=\"q\">\"תפסיק להיות  כזה זמין😂\"<em>8.5.2024, לטיירי</em></span><span class=\"q\">\"בטח ששלוש\"<em>29.12.2024, בחידה. לא שלוש</em></span><p class=\"roast\">פתח את הקבוצה ב-21.8.2023, ומאז כולם שואלים \"מישהו יודע איפה צוריאל ערבה\". מגיע רק כשיש בשר, ולפי טוביה \"רק כשיש בשר תה מתעורר\". כשמבקשים ממנו עזרה, הוא שולח הצעת מחיר. כשהוא כבר עונה בחידה, הוא בטוח לגמרי וטועה לגמרי.</p><p class=\"kind\">\"שיעור ד עוד יתפוצץ על השלוחה\" (19.8.2026). המייסד עוד מאמין. מישהו צריך.</p>"},
+ {n:"קוזלו",t:"התייר",big:"242",bl:"הודעות בשלוש שנים",back:"<span class=\"q\">\"אני רוצה לצאת לטייל כמה ימיים מישהו בעיניין\"<em>12.1.2025</em></span><span class=\"q\">\"לא רואים אותך לא שומעים אותך\"<em>דוד, 5.3.2025</em></span><span class=\"q\">\"אחי לא מתאים לעשות אישה\"<em>4.10.2026, על \"אישה ערב\" של טיירי</em></span><p class=\"roast\">רוצה לטייל, נעלם, ומופיע שוב כדי להתנדב: כשדוד ביקש שני עדים שיעידו שהוא רווק, קוזלו ענה \"אני\" לפני שמישהו הספיק לקרוא. בשתי הקבוצות הוא אותו דבר: מתכנן טיולים לקבוצה שלא יוצאת.</p><p class=\"kind\">\"חמודים שלי\". גם כשלא רואים אותו, הוא אוהב.</p>"},
+ {n:"טוביה",t:"המבקר מבחוץ",big:"1.8%",bl:"מהקבוצה. 100% עקיצה",back:"<span class=\"q\">\"דוד תזהר עם האופטימיות הזאת שלא תגזים איתה😂\"<em>23.4.2024</em></span><span class=\"q\">\"כדורגל זה לחלשים\"<em>24.6.2024</em></span><span class=\"q\">\"הייתי בטוח שכולכם פה\"<em>17.8.2026</em></span><p class=\"roast\">מגיע לשלוחה כשאף אחד לא שם, ויורד על כל מי שכן. כשטיירי כתב \"השארתם אותי לבד\", טוביה ענה \"כן בכוונה\". טוביה הוא ההוכחה שאפשר לעקוץ את כולם ועדיין להגיע ראשון.</p><p class=\"kind\">\"אי יאי אי מתכננים תכנונים ואלוקים צוחק לכם בפנים\" (1.3.2024). הפילוסוף של הקבוצה, וצדק בכל מילה.</p>"},
+ {n:"הרוחות",t:"שמואל, בן פנחס ויודי",big:"48",bl:"הודעות של בן פנחס בשלוש שנים",back:"<p>שמואל: 115 הודעות. יודי: 19. בן פנחס: 48, ו-23 מהן הקלטות.</p><span class=\"q\">\"מי יותר לקקן\"<em>סקר של בן פנחס, 18.4.2025</em></span><span class=\"q\">\"לי לא אכפת מלשמור על קשר אם חברים שלי\"<em>אפשרות בסקר של בן פנחס, 3.12.2026</em></span><span class=\"q\">\"סתום את הפה שלך\"<em>יודי לטיירי, 12.12.2026. טיירי: \"התגעגעתי❤️\"</em></span><p class=\"roast\">שלושה אנשים שמופיעים פעמיים בשנה, וכל פעם משאירים חותם. בן פנחס כותב פחות מכולם, ובכל זאת הסקרים שלו הם הדבר הכי עוקצני בקבוצה. יודי נעלם לשנה, חזר, והמילים הראשונות שלו היו \"סתום את הפה שלך\".</p><p class=\"kind\">טיירי ענה ליודי \"התגעגעתי❤️\". זו כל הקבוצה במשפט אחד.</p>"}
+];
+const YOU={n:"דוד פרץ",t:"השופט שמגיע רק אם יש מניין · החצי שלך",big:"70",bl:"פעמים שהעיר את הקבוצה. מקום שלישי",back:"<p><b>דוד, זה הפרק שלך.</b> העלית גם את הקבוצה הזאת לשוקי, אז גם פה אין הנחה.</p><span class=\"q\">\"אם יהיה הרבה אנשים אני אגיע אבל אם מגיעים 3-4 אני לא נראה לי אגיע\"<em>23.10.2024</em></span><span class=\"q\">\"אשכרה עוד שבת שפוצץ בגלל שאתם נודים\"<em>28.11.2024</em></span><span class=\"q\">\"אני רוצה גם תיוג / אתה חוצה כל גבול / נתראה בגלגול הבא\"<em>7.11.2024, כשטיירי תייג את פטר פעמיים</em></span><span class=\"q\">\"מחילה חברים אני בורח לתאילנד\"<em>30.3.2025, 07:32. בוקר הגיוס</em></span><p class=\"roast\">אתה מתלונן שכל שבת מתפוצצת, ומגיע רק אם יש מניין. קונה \"3 קילו סטייק ב260 שקל\" ונעלב כשטיירי שואל אם זה \"בשר נורמלי\": \"עצם השאלה מראה על אי סמכות\". נעלבת גם כי לא תייגו אותך, והודעת על פרידה עד הגלגול הבא. ובפעם אחת סיפרת לקבוצה ש\"עבדתי בשב״כ\". אתה הדרמה של הקבוצה, עם טבלה של מי העביר כסף.</p><p class=\"kind\">מצד שני: אתה זה שקונה, מכין בצק לפיצות ומריץ את הסקרים. בלי הטבלה שלך אף מנגל פה לא היה קורה. ו\"נעשה לכם בסוף פינוי בינוי\" הוא משפט שמגיע לו מקום בהיסטוריה של השלוחה.</p>"};
+
+function card(c,i,extra){
+  const w=document.createElement('div'); w.className='flip reveal'+(extra||'');
+  w.innerHTML=`<div class="flip-in"><div class="face front"><div class="av" style="background:${COLORS[i%COLORS.length]}">${c.n[0]}</div>
+  <div class="who">${c.n}</div><div class="title">${c.t}</div><div class="big num">${c.big}</div><div class="bigl">${c.bl}</div>
+  <div class="tap"><i>👆</i> לחצו לגלות</div></div><div class="face back">${c.back}</div></div>`;
+  w.onclick=()=>{w.classList.toggle('open'); fit(w)};
+  return w;
+}
+function fit(w){const b=w.querySelector('.back');const fi=w.querySelector('.flip-in');fi.style.minHeight=Math.max(360,b.scrollHeight)+'px'}
+const cardsEl=document.getElementById('cards');
+cardsEl.appendChild(card(YOU,1,' you'));
+CARDS.forEach((c,i)=>cardsEl.appendChild(card(c,i)));
+
+const RANKS=[{"e": "📍", "t": "פרס \"מי בישיבה?\" למפעל חיים", "p": [["דוד", 7], ["טיירי", 49], ["נחמן", 6]], "c": "49 פעמים. התשובה הייתה בדרך כלל \"אני\", והשאלה הבאה הייתה \"יש לך בצל?\""}, {"e": "🧅", "t": "פרס \"למישהו יש...\"", "p": [["דוד", 7], ["טיירי", 26], ["אלעד", 6]], "c": "בצל, מלח, קורנפלקס, מטען, שלט למזגן. טיירי הוא לא חבר שיעור, הוא רשימת קניות."}, {"e": "🎙️", "t": "תחנת הרדיו", "p": [["טיירי", 194], ["נחמן", 426], ["אליה", 175]], "c": "הקלטות קוליות. נחמן מקליט יותר משני הבאים אחריו ביחד."}, {"e": "🌙", "t": "משמרת לילה", "p": [["נחמן", 142], ["טיירי", 166], ["נועם", 64]], "c": "הודעות בין 1 ל-5 לפנות בוקר. בשעות האלה נולדות התוכניות, ובבוקר אף אחד לא זוכר אותן."}, {"e": "🗑️", "t": "מחק ומקווה שאף אחד לא ראה", "p": [["אלעד", 14], ["טיירי", 45], ["נועם", 6]], "c": "45 הודעות מחוקות של טיירי. שוקי מניח שחצי מהן היו בקשות."}, {"e": "🫂", "t": "פרס \"אחי\"", "p": [["טיירי", 73], ["פטר", 195], ["נחמן", 53]], "c": "פטר אומר \"אחי\" כמו שאחרים נושמים."}];
+const rEl=document.getElementById('ranks');
+RANKS.forEach(r=>{
+  const max=Math.max(...r.p.map(x=>x[1]));
+  const d=document.createElement('div'); d.className='rank reveal';
+  d.innerHTML=`<h3><span class="em">${r.e}</span>${r.t}</h3><div class="pod">${r.p.map((x,i)=>`<div class="pd"><div class="n">${x[0]}</div><div class="p" data-h="${Math.max(22,x[1]/max*100)}">${i==1?'1':i==0?'2':'3'}</div><div class="v num">${x[1]}</div></div>`).join('')}</div><div class="cm">${r.c}</div>`;
+  rEl.appendChild(d);
+});
+
+const VS=[{"h": "טיירי והשביתה", "a": ["טיירי", "וולטרים כנסו פנימה אנחנו לא נשתוק עד שיעלו את השכר", "14.4.2024, 08:45"], "b": ["טיירי", "סתם שלחתי לא באמת אכפת לי", "14.4.2024, 08:49"], "v": "ארבע דקות של מאבק מעמדי. כמה חודשים אחר כך הוא כבר חילק קוד: \"תרשמו טיירי תקבלו 2 ליטר דלק מתנה\"."}, {"h": "המרק התימני", "a": ["טיירי", "אני מצטער אני קצת נוטש אותכם ולוקח איתי את המרק", "10.5.2024"], "b": ["טיירי", "חברים מי שרוצה להעביר כמה שקלות על המרק אני אשמח המרק עלה לי 100 שקל", "12.5.2024, 00:15"], "v": "לקח את המרק ושלח חשבון. יומיים אחר כך: \"בינתיים שילמו לי רק 2\"."}, {"h": "\"כולם מגיעים\"", "a": ["טיירי", "כולם מגיעים שבת נכון?", "14.2.2025, 08:16"], "b": ["טיירי", "מאוחר מידי", "14.2.2025, 12:43"], "v": "ארבע וחצי שעות מ\"כולם מגיעים\" ל\"מאוחר מדי\". הוא לא היה מהמגיעים."}, {"h": "השופט של השבתות", "a": ["דוד", "אשכרה עוד שבת שפוצץ בגלל שאתם נודים", "28.11.2024"], "b": ["דוד", "אני לא בא", "14.2.2025, 13:02"], "v": "הכי חריף על מי שלא מגיע. מגיע רק אם כולם מגיעים, שזה בדיוק מה שכולם אומרים."}, {"h": "תעירו אותי", "a": ["טיירי", "בקשה לא להעיר אותי חברים תודה", "31.7.2024"], "b": ["טיירי", "מי שיכול להעיר אותי לאוכל אני אשמח", "25.9.2024"], "v": "אל תעירו. כן תעירו. רק לאוכל."}, {"h": "גוגל", "a": ["טיירי", "המסר העיקרי בחידה: חידה זו מדגימה את חשיבות הבנת הבעיה כולה...", "29.12.2024, 12:24:54"], "b": ["טיירי", "אמיתי ינוכל / אתה סתם העתקת מגוגל", "12:25:00"], "v": "שש שניות בין ההדבקה מגוגל להאשמה בהדבקה מגוגל. דוד: \"היידה צ׳אק גיפיטי\"."}, {"h": "הלילה שהכל התפרק", "a": ["טיירי", "בוא נצא למסיבה היום חברים", "25.9.2025, 17:23"], "b": ["טיירי", "טוב בקיצור יאללה בוטל", "25.9.2025, 21:02"], "v": "באמצע נחמן שאל \"מה קורה לנו\", וטיירי ענה \"מתפרקים\". הוא צדק. אחרי הערב הזה הקבוצה נכנסה לתרדמת."}, {"h": "טיירי לא אוהב \"אולי\"", "a": ["טיירי", "מה אומרים רוצים נגיע בשני בערב ?", "5.12.2026"], "b": ["טיירי", "כבר קבעתי דברים אחרים לא משנה", "6.12.2026, אחרי שאליה ענה \"אולי\""], "v": "הציע, קיבל \"אולי\", וביטל. טיירי לא סובל תשובות בסגנון של טיירי."}];
+const FUN=[{"h": "הנקודות העצובות", "m": [["טיירי", "כן..", "19.11.2023, 14:45"], ["דוד", "חחחח מה נדבקת על ה2 נקודות בסוף", ""], ["אמיתי", "……", ""], ["דוד", "זה הופך כל הודעה שלך לעצובה", ""]], "v": "אמיתי ענה בשש נקודות. פשע מושלם."}, {"h": "הסקר החשוב", "m": [["נחמן", "סקר: מי פה שבת · אני (4) · איפה אחי אין לנו כח לטיירי (2)", "4.1.2024, 11:10"], ["נחמן", "סקר חשוב חברים", ""], ["נחמן", "מה זה החוסר רצינות הזוו", "11:17"]], "v": "שני אנשים הצביעו נגד טיירי באופן רשמי. שוקי מכבד את האומץ."}, {"h": "נחמן נגד הבקשות", "m": [["טיירי", "למישהו יש בצל/חצי בצל לתרום ??", "10.1.2024, 19:51"], ["נחמן", "איזה מגזים אחי כל היום אתה מבקש דברים אחי חלאס", "19:53"], ["טיירי", "🖕🏽🖕🏽🖕🏽🖕🏽", "19:53"]], "v": "טיירי ענה תוך 13 שניות. בלי מילים, ובלי בצל."}, {"h": "הקיוסק", "m": [["טיירי", "אני ונעם מוכרים פחיות שתייה סומכים עליכם שתבואו לחזק", "18.2.2024"], ["דוד", "עבריינים", ""], ["פטר", "רק היום פחית אצל טיירי 20 שקל ללקוח רגיל 15 שקל לחברים מהשיעור", ""], ["דוד", "אתה צריך לתת להם עמלה", ""], ["נועם", "פרוטקשן", ""]], "v": "מיזם משפחתי של שני טיירים. המחירון יצא חודש אחר כך."}, {"h": "מכבד, לא יודע במה", "m": [["טיירי", "חברים אם מישהו רוצה לכבד אותי מוזמן בשמחה אני אשמח", "25.2.2024"], ["דוד", "מכבד אותך יאח", ""], ["דוד", "לא יודע במה אבל מכבד אותך", ""], ["דוד", "כבוד חברי", ""]], "v": "טיירי ביקש כסף. דוד נתן לו כבוד. שניהם יצאו מרוצים, רק אחד מהם עם כסף."}, {"h": "התחממות גלובלית", "m": [["טיירי", "למה לא ימלשין", "3.1.2024, 19:39"], ["דוד", "בגלל התחממות גלובלית", "19:40"], ["טיירי", "חבל שבגלל סיבות כאלה אתה לא בא..", "19:46"]], "v": "התירוץ הכי ירוק בהיסטוריה של הקבוצה."}, {"h": "אתה פחות מעניין", "m": [["טיירי", "מי בישיבה", "2.11.2023, 20:48"], ["צוריאל", "אני", "20:49"], ["טיירי", "אתה פחות מעניין...", "20:49"]], "v": "צוריאל ענה פעם אחת. זה מה שהוא קיבל. עכשיו מבינים למה הוא נעלם."}, {"h": "השב\"כ", "m": [["דוד", "שמע אני לא יודע אם סיפרתי לכם אבל יש לי עבר בתחום", "11.4.2024, 13:20"], ["דוד", "עבדתי בשב״כ", ""], ["פטר", "אם תאמר יותר מזה תצטרך להרוג אותנו אז חדל", "13:21"]], "v": "פטר הציל את חיי הקבוצה."}, {"h": "האוגרים", "m": [["פטר", "דויד תבדוק שהם לא מתים", "29.12.2024, 12:27"], ["דוד", "נעלמו", ""], ["אמיתי", "ממש אבא חסר אחריות", ""], ["פטר", "חרא עליהם מחפשים הרפתקאות", ""], ["אלעד", "אתה יכול לחפש אותם בבטן של חתולה", "12:41"], ["פטר", "אלעד אתה אשכרה חושב שאני סתום", "12:43"]], "v": "היום הכי עמוס בהיסטוריה של הקבוצה התחיל בשני אוגרים שברחו."}, {"h": "כנפיים מול כבד", "m": [["טיירי", "בלי כנפיים", "30.12.2024, 11:06"], ["נחמן", "חרא על כבד", ""], ["טיירי", "חרא על כנפיים", ""], ["פטר", "אל תריבו אני אשלם גם על הכנפיים וגם על הכבד", ""], ["טיירי", "כן כן מדבר הכנף המהלך", ""]], "v": "המלחמה היחידה בקבוצה שנגמרה בהסכם."}, {"h": "הווילה", "m": [["טיירי", "אבל מה ויתרנו על הוילה ?", "12.3.2025, 00:11"], ["טיירי", "מי החליט את זה ?", ""], ["אלעד", "כולם", ""], ["טיירי", "ואללה חבורה של אפסים", ""], ["אלעד", "אין משפחת טיירי חיים בגלקסיה אחרת", "01:21"]], "v": "\"כולם\". הדמוקרטיה ניצחה, וטיירי לא."}, {"h": "עדים לרווקות", "m": [["דוד", "יש מצב אני אצטרך להתקשר ל2 אנשים יותר מאוחר כדי להעיד שאני רווק כדי להרשם ברבנות", "19.8.2026"], ["אמיתי", "😂😂😂ישבור", ""], ["קוזלו", "אני", ""], ["קוזלו", "לא נורמלי", ""]], "v": "קוזלו לא מגיע לטיולים, אבל לרבנות הוא הראשון."}];
+const FIELD=[{"h": "משבר המלח", "m": [["טיירי", "מי לקח לי את המלח חברים", "9.12.2024, 14:38"], ["שליו", "תיירי תהיה רגוע", ""], ["שליו", "יהיה מלח", ""], ["טיירי", "ואללה לא אחי לא מתאים", ""], ["שליו", "אחי תירגע", ""], ["טיירי", "גם מלח גם מאתיים", "15:00"]], "v": "עשרים דקות על מלח. טיירי לא יצא מזה בזול."}, {"h": "בקבוק המים", "m": [["טיירי", "מאחל לו חיים לא קלים", "6.6.2024, 07:25"], ["טיירי", "יש פה איזה מישהו נוכל גנב לי את הבקבוק של העבודה", "10:35"], ["טיירי", "אבל איש יקר מי שעשה את זה סולח לך רק מאחל לך בקטע טוב", "10:36"], ["פטר", "מחילה הייתי צמא לא היה מים בעולם", "10:53"], ["פטר", "יכול להיות שזה היה המים של הרב?", "10:54"]], "v": "מקללה לסליחה בשלוש שעות. ואז מתברר שאולי זה בכלל של הרב."}, {"h": "האופניים", "m": [["טיירי", "אני מבקש אם זה מישהו מהשיעור שנפל לי עם האופניים שיבוא אלי", "11.6.2024, 12:19"], ["טיירי", "למישהו יש 5 שקל מטבע🙏🏽🙏🏽", "12:34"], ["טיירי", "מי שנפל עם האופניים תביא חמש שקל נסלח לך", "12:35"], ["אלעד", "לכביסה?", ""], ["טיירי", "כן", ""]], "v": "חקירה פלילית שנסגרה בחמישה שקלים למכונת כביסה."}, {"h": "\"כולם פה\"", "m": [["טיירי", "אחשלי כולם כבר פה", "8.9.2024, 14:48"], ["דוד", "מי זה כולם", ""], ["דוד", "אתה ושמעון", ""]], "v": "בשלוחה, \"כולם\" זה שניים."}, {"h": "הכלים", "m": [["טיירי", "למה אני ונעם צריכים לשטוף הכל", "26.5.2024"], ["נועם", "כן וואלה זה ניהיה הרגל", ""]], "v": "שני הטיירים שוטפים, כל השאר אוכלים. השיטה עובדת לכולם חוץ משניהם."}, {"h": "הבמבה האבודה", "m": [["דוד", "תחילת שיעור א איבדתי שקית במבה מי שראה אותה אני מבקש שיחזיר", "11.9.2024"], ["שליו", "ממש בדרן", ""]], "v": "דוד עשה פרודיה על כל ההודעות של טיירי במשפט אחד. שליו לא התרשם."}];
+function thread(elId,arr){const el=document.getElementById(elId);arr.forEach(x=>{const d=document.createElement('div');d.className='case';const first=x.m[0][0];
+ d.innerHTML=`<h3>${x.h}</h3>`+x.m.map((q,i)=>`<div class="bub ${q[0]===first?'a':'b'}" style="transition-delay:${i*.28}s"><b>${q[0]}</b>${q[1]}${q[2]?`<small class="ltr">${q[2]}</small>`:''}</div>`).join('')+`<div class="verdict" style="transition-delay:${x.m.length*.28+.2}s">😂 ${x.v}</div>`;
+ el.appendChild(d)})}
+thread('fun',FUN);thread('field',FIELD);
+const vsEl=document.getElementById('vs');
+VS.forEach(x=>{const d=document.createElement('div');d.className='case';
+ d.innerHTML=`<h3>${x.h}</h3><div class="bub a"><b>${x.a[0]} · אמר</b>${x.a[1]}<small class="ltr">${x.a[2]}</small></div><div class="bub b"><b>${x.b[0]} · עשה</b>${x.b[1]}<small class="ltr">${x.b[2]}</small></div><div class="verdict">⚖️ ${x.v}</div>`;
+ vsEl.appendChild(d)});
+
+const JOKES=[["מי בישיבה?", "49 פעמים", "של טיירי. התשובה תמיד \"אני\", והבקשה הבאה תמיד בצל."], ["כע", "24 פעמים", "כולן של אלעד. אף אחד אחר לא העז לגעת בזה."], ["נודר", "41 פעמים", "28 של נחמן. נשבע על הכל, מגיע לחלק."], ["קטלני", "108 פעמים", "טיירי 26, דוד 23. כאן גם מרק הוא קטלני."], ["מקצוען", "88 פעמים", "טיירי 22, שמעון 21, דוד 20. אף אחד לא קיבל את התואר על הגעה בזמן."], ["נקניק", "31 פעמים", "16 של טיירי. ושליו קיבל את זה בשם כולם."], ["מרק", "23 פעמים", "של טיירי. המרק שעלה 100 שקל ושילמו עליו 2."], ["ליצן", "23 פעמים", "כל אחד בטוח שהליצן הוא השני."]];
+const jEl=document.getElementById('jokes');
+JOKES.forEach(j=>{const d=document.createElement('div');d.className='joke';d.innerHTML=`<div class="w">${j[0]}</div><div class="c">${j[1]}</div><p>${j[2]}</p>`;jEl.appendChild(d)});
+
+const TL=[["21.8.2023", "הקבוצה נפתחת", "צוריאל פותח. מאז כולם שואלים איפה הוא."], ["11.2023", "בונים את הזולה", "אמיתי: \"שמע אני רואה את זה ואני לא מאמין שאנחנו עשינו את זה\"."], ["18.2.2024", "הקיוסק נפתח", "פחיות של שני הטיירים. 7 שקל, 6 לשיעור, 9 למי שמעליב את בן הדוד."], ["10.5.2024", "דרמת המרק", "טיירי נוטש עם המרק התימני, ושולח חשבון של 100 שקל."], ["29-30.12.2024", "השיא: 510 הודעות ביומיים", "חידות מגוגל, אוגרים בורחים, כנפיים מול כבד, ו-3 קילו סטייק."], ["12.3.2025", "הווילה מתה", "טיירי: \"חבורה של אפסים\". במקום וילה, כנרת."], ["30.3.2025", "בוקר הגיוס", "דוד ב-7:32: \"אני בורח לתאילנד\". שליו הוא כבר בשייטת."], ["25.9.2025", "\"מתפרקים\"", "מסיבה בוטלה, והקבוצה נכנסת לתרדמת. בינואר 2026: 3 הודעות."], ["17.5.2026", "38 ימים של שקט", "אחרי \"מישהו בעד לקפוץ מחר לישיבה ?\" שאף אחד לא ענה עליו."], ["19.8.2026", "דוד מחפש עדים", "קוזלו: \"אני\". הוא לא מגיע לים, אבל לרבנות כן."], ["13.12.2026", "\"אנחנו בדרך\"", "עשרה ימים אחרי הסקר של בן פנחס. הקבוצה עוד נושמת."]];
+const tlEl=document.getElementById('tl');
+TL.forEach(t=>{const d=document.createElement('div');d.className='ev reveal';d.innerHTML=`<div class="d ltr">${t[0]}</div><h4>${t[1]}</h4><p>${t[2]}</p>`;tlEl.appendChild(d)});
+
+// typewriter
+const lines=["קראתי 13,537 הודעות.","שלוש שנים של שיעור.","יש לי דעה על כל אחד מכם, דוד."];
+let li=0,ci=0;const tp=document.getElementById('type');
+function typeStep(){const txt=lines.slice(0,li).join(' ')+(li<lines.length?(li?' ':'')+lines[li].slice(0,ci):'');tp.innerHTML=txt+'<span class="caret"></span>';
+ if(li<lines.length){ if(ci<lines[li].length){ci++;setTimeout(typeStep,45)} else {li++;ci=0;setTimeout(typeStep,550)} } }
+setTimeout(typeStep,600);
+
+// counters
+function countUp(el){const to=+el.dataset.count;const t0=performance.now();const d=1400;
+ (function f(t){const p=Math.min(1,(t-t0)/d);const e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e).toLocaleString('he-IL');if(p<1)requestAnimationFrame(f)})(t0)}
+setTimeout(()=>document.querySelectorAll('[data-count]').forEach(countUp),400);
+
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');
+  if(t.id==='numbers')drawBars('msgs');
+  t.querySelectorAll('.p[data-h]').forEach((p,i)=>setTimeout(()=>p.style.height=p.dataset.h+'%',150+i*120));
+  io.unobserve(t)}),{threshold:.18});
+document.querySelectorAll('.reveal,.case').forEach(e=>io.observe(e));
+
+// progress
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+
+// confetti
+const cv=document.getElementById('conf'),cx=cv.getContext('2d');let parts=[];
+function resize(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}resize();addEventListener('resize',resize);
+function burst(){const cols=["#f2c230","#ffdf6e","#7f9a3c","#8a5a2b","#f4ecdc"];for(let i=0;i<160;i++)parts.push({x:cv.width/2,y:cv.height*.7,vx:(Math.random()-.5)*22*devicePixelRatio,vy:(-Math.random()*22-8)*devicePixelRatio,g:.55*devicePixelRatio,s:(Math.random()*7+4)*devicePixelRatio,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[i%cols.length],life:140});
+ if(parts.length===160)loop()}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.life-->0);parts.forEach(p=>{p.vy+=p.g;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});if(parts.length)requestAnimationFrame(loop);else cx.clearRect(0,0,cv.width,cv.height)}
+document.getElementById('party').onclick=burst;
+</script>
+</body>
+</html>
